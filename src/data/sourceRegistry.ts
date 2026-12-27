@@ -1,4 +1,4 @@
-import type { SourceRegistryEntry } from './types';
+import type { SourceRegistryEntry } from '../engine/types';
 
 export const SOURCE_REGISTRY: SourceRegistryEntry[] = [
   {

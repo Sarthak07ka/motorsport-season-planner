@@ -267,12 +267,20 @@ export function expandExpenseEntries(
   return entries;
 }
 
-export function findPrimarySponsorId(sources: FundingSource[]): string | null {
+export function findPrimarySponsorId(
+  sources: FundingSource[],
+  baseCurrency: SeasonPlan['baseCurrency'] = 'INR',
+  fxRatesToBase: SeasonPlan['fxRatesToBase'] = { INR: 1, GBP: 1, EUR: 1, USD: 1 }
+): string | null {
   const sponsors = sources.filter((s) => s.type === 'sponsorship' && s.status !== 'defaulted');
   if (sponsors.length === 0) return null;
-  return sponsors.reduce((best, cur) =>
-    cur.contractedAmountMinor > best.contractedAmountMinor ? cur : best
-  ).id;
+  const committed = sponsors.filter((s) => s.isCommitted && s.status !== 'pledged_uncontracted');
+  const pool = committed.length > 0 ? committed : sponsors;
+  return pool.reduce((best, cur) => {
+    const curBase = convertMinorToBase(cur.contractedAmountMinor, cur.currency, baseCurrency, fxRatesToBase, 0);
+    const bestBase = convertMinorToBase(best.contractedAmountMinor, best.currency, baseCurrency, fxRatesToBase, 0);
+    return curBase > bestBase ? cur : best;
+  }).id;
 }
 
 export function expandFundingEntries(
@@ -280,11 +288,15 @@ export function expandFundingEntries(
 ): Array<Omit<CashLedgerEntry, 'runningBalanceMinor'>> {
   const entries: Array<Omit<CashLedgerEntry, 'runningBalanceMinor'>> = [];
   const asOf = isValidIsoDate(plan.assumptions.asOfDate) ? plan.assumptions.asOfDate : '2026-01-10';
-  const primarySponsorId = findPrimarySponsorId(plan.fundingSources);
+  const primarySponsorId = findPrimarySponsorId(
+    plan.fundingSources,
+    plan.baseCurrency,
+    plan.fxRatesToBase
+  );
   const mode = plan.assumptions.cashRecognitionMode;
 
   for (const src of plan.fundingSources) {
-    if (src.status === 'defaulted') continue;
+    const isSourceDefaulted = src.status === 'defaulted';
     const isPrimarySponsor = src.id === primarySponsorId;
     const survivalPct = isPrimarySponsor
       ? Math.max(0, Math.min(100, plan.assumptions.primarySponsorSurvivalPct))
@@ -326,11 +338,10 @@ export function expandFundingEntries(
 
     if (src.tranches && src.tranches.length > 0) {
       for (const tr of src.tranches) {
-        if (tr.status === 'defaulted') continue;
         const baseTrDate = isValidIsoDate(tr.dueDate) ? tr.dueDate : asOf;
         const trAmount = Math.max(0, Math.round(tr.amountMinor));
         const received = Math.min(trAmount, Math.max(0, Math.round(tr.receivedMinor)));
-        let outstanding = Math.max(0, trAmount - received);
+        let outstanding = isSourceDefaulted || tr.status === 'defaulted' ? 0 : Math.max(0, trAmount - received);
         outstanding = scaleMinorByPct(outstanding, survivalPct);
         outstanding = scaleMinorByPct(outstanding, prizeMult);
 
@@ -373,7 +384,7 @@ export function expandFundingEntries(
             effectiveDate,
             recognized,
             tier,
-            isContracted && conf >= 95
+            isContracted
           );
         }
       }
@@ -381,7 +392,7 @@ export function expandFundingEntries(
       const baseDate = isValidIsoDate(src.expectedDate) ? src.expectedDate : asOf;
       const contracted = Math.max(0, Math.round(src.contractedAmountMinor));
       const received = Math.min(contracted, Math.max(0, Math.round(src.receivedAmountMinor)));
-      let outstanding = Math.max(0, contracted - received);
+      let outstanding = isSourceDefaulted ? 0 : Math.max(0, contracted - received);
       outstanding = scaleMinorByPct(outstanding, survivalPct);
       outstanding = scaleMinorByPct(outstanding, prizeMult);
 
@@ -425,7 +436,7 @@ export function expandFundingEntries(
           effectiveDate,
           recognized,
           tier,
-          isContracted && conf >= 95
+          isContracted
         );
       }
     }
@@ -532,11 +543,13 @@ export function aggregateMonthlyCashFlow(
     const net = bucket.inflows - bucket.outflows;
     running = open + net;
     cumNet += net;
+    const [yy, mm] = ym.split('-').map(Number);
+    const monthEnd = new Date(Date.UTC(yy, mm, 0)).toISOString().slice(0, 10);
     return {
       periodKey: ym,
       label: monthLabel(ym),
       startDate: `${ym}-01`,
-      endDate: `${ym}-28`,
+      endDate: monthEnd,
       openingCashMinor: open,
       receiptsMinor: bucket.inflows,
       paymentsMinor: bucket.outflows,
@@ -619,14 +632,14 @@ export function aggregateEventCashFlow(
     key: 'pre-season',
     label: 'Pre-Season Mobilisation',
     startDate: '0000-01-01',
-    endDate: addDaysIso(includedEvents[0].startDate, -11)
+    endDate: addDaysIso(includedEvents[0].startDate, -15)
   });
 
   for (let i = 0; i < includedEvents.length; i++) {
     const evt = includedEvents[i];
     const nextEvt = includedEvents[i + 1];
-    const start = i === 0 ? addDaysIso(evt.startDate, -10) : addDaysIso(windows[windows.length - 1].endDate, 1);
-    const end = nextEvt ? addDaysIso(nextEvt.startDate, -11) : '9999-12-31';
+    const start = i === 0 ? addDaysIso(evt.startDate, -14) : addDaysIso(windows[windows.length - 1].endDate, 1);
+    const end = nextEvt ? addDaysIso(nextEvt.startDate, -15) : '9999-12-31';
     windows.push({
       key: evt.id,
       label: evt.roundNumber === 0 ? evt.name : `R${evt.roundNumber}: ${evt.circuit}`,

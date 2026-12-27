@@ -176,9 +176,9 @@ export function createPrimaryCaseStudyPlan(): SeasonPlan {
         dueDate: '2026-01-20',
         actualPaidMinor: toMinor(53_750),
         nonRefundablePct: 100,
-        provenance: 'sourced',
+        provenance: 'illustrative',
         sourceId: 'src_evoindia_fmsci',
-        notes: '₹50,000 series grid registration + ₹3,750 FMSCI National 4W Licence (incl. GST).'
+        notes: 'Illustrative ₹50,000 series grid registration + sourced ₹3,750 FMSCI National 4W Licence (incl. GST).'
       },
       {
         id: 'exp-lease-1',
@@ -650,8 +650,8 @@ export function createFormula4EuropeTemplate(): SeasonPlan {
         currency: 'EUR',
         eventOffsetDays: -3,
         appliesToEventTypes: ['race_weekend'],
-        sourceId: 'src_f4germany_planner',
-        provenance: 'sourced'
+        sourceId: 'src_evansgp_f4',
+        provenance: 'illustrative'
       },
       {
         id: 'f4-event-travel',
@@ -664,7 +664,7 @@ export function createFormula4EuropeTemplate(): SeasonPlan {
         eventOffsetDays: -2,
         appliesToEventTypes: ['race_weekend'],
         sourceId: 'src_evansgp_f4',
-        provenance: 'sourced'
+        provenance: 'illustrative'
       },
       {
         id: 'f4-seat-mid',
@@ -675,7 +675,7 @@ export function createFormula4EuropeTemplate(): SeasonPlan {
         amountMinor: toMinor(32_000),
         currency: 'EUR',
         dueDate: '2026-06-15',
-        provenance: 'sourced',
+        provenance: 'illustrative',
         sourceId: 'src_evansgp_f4'
       }
     ],
@@ -838,9 +838,9 @@ export function createGt4CustomerTemplate(): SeasonPlan {
     expenses: [
       { id: 'gt4-reg', name: 'SRO Full-Season Championship Registration', category: 'championship_registration', behavior: 'fixed', accountingClass: 'opex', amountMinor: toMinor(30_000), currency: 'EUR', dueDate: '2026-01-31', actualPaidMinor: toMinor(30_000), sourceId: 'src_gt4_euro_regs', provenance: 'sourced' },
       { id: 'gt4-entry', name: 'SRO Event Entry Fee (€5,400 / round)', category: 'race_entry_fees', behavior: 'event_specific', accountingClass: 'opex', amountMinor: toMinor(5_400), currency: 'EUR', eventOffsetDays: -14, appliesToEventTypes: ['race_weekend'], sourceId: 'src_gt4_euro_regs', provenance: 'sourced' },
-      { id: 'gt4-tyres', name: 'Pirelli GT4 Tyre Allocation (4 Sets / weekend)', category: 'tyres', behavior: 'event_specific', accountingClass: 'opex', amountMinor: toMinor(5_200), currency: 'EUR', eventOffsetDays: -7, appliesToEventTypes: ['race_weekend'], sourceId: 'src_apexinsights_gt3', provenance: 'sourced' },
-      { id: 'gt4-team-ops', name: 'GT4 Customer Team Engineering, Mechanics & Car Running', category: 'mechanics', behavior: 'event_specific', accountingClass: 'opex', amountMinor: toMinor(14_500), currency: 'EUR', eventOffsetDays: -2, appliesToEventTypes: ['race_weekend'], sourceId: 'src_motorsportengineer_rates', provenance: 'sourced' },
-      { id: 'gt4-crash', name: 'GT4 Crash Damage Excess Reserve', category: 'accident_damage', behavior: 'fixed', accountingClass: 'opex', amountMinor: toMinor(20_000), currency: 'EUR', dueDate: '2026-02-20', isDedicatedContingency: true, sourceId: 'src_apexinsights_gt3', provenance: 'sourced' }
+      { id: 'gt4-tyres', name: 'Pirelli GT4 Tyre Allocation (4 Sets / weekend)', category: 'tyres', behavior: 'event_specific', accountingClass: 'opex', amountMinor: toMinor(5_200), currency: 'EUR', eventOffsetDays: -7, appliesToEventTypes: ['race_weekend'], sourceId: 'src_apexinsights_gt3', provenance: 'illustrative' },
+      { id: 'gt4-team-ops', name: 'GT4 Customer Team Engineering, Mechanics & Car Running', category: 'mechanics', behavior: 'event_specific', accountingClass: 'opex', amountMinor: toMinor(14_500), currency: 'EUR', eventOffsetDays: -2, appliesToEventTypes: ['race_weekend'], sourceId: 'src_motorsportengineer_rates', provenance: 'illustrative' },
+      { id: 'gt4-crash', name: 'GT4 Crash Damage Excess Reserve', category: 'accident_damage', behavior: 'fixed', accountingClass: 'opex', amountMinor: toMinor(20_000), currency: 'EUR', dueDate: '2026-02-20', isDedicatedContingency: true, sourceId: 'src_apexinsights_gt3', provenance: 'illustrative' }
     ],
     fundingSources: [
       { id: 'gt4-am-driver', name: 'Bronze Driver Co-Share Seat Contribution', counterparty: 'Co-Driver Partner', type: 'driver_contribution', currency: 'EUR', contractedAmountMinor: toMinor(110_000), receivedAmountMinor: toMinor(50_000), expectedDate: '2026-02-01', status: 'contracted_pending', confidencePct: 100, isCommitted: true, provenance: 'illustrative' },
@@ -890,11 +890,11 @@ export function createGt3UsdEnduranceTemplate(): SeasonPlan {
       { id: 'gt3-r5', roundNumber: 5, name: 'Round 5 — Indianapolis 8H Finale', circuit: 'Indianapolis Motor Speedway', country: 'USA', eventType: 'race_weekend', startDate: '2026-10-09', endDate: '2026-10-11', included: true, cancelled: false, travelTier: 'domestic', distanceKm: 1100, crewCount: 10, nights: 5, provenance: 'sourced' }
     ],
     expenses: [
-      { id: 'gt3-reg', name: 'Series Full-Season Entry & Homologation Registration', category: 'championship_registration', behavior: 'fixed', accountingClass: 'opex', amountMinor: toMinor(85_000), currency: 'USD', dueDate: '2026-01-30', actualPaidMinor: toMinor(85_000), sourceId: 'src_apexinsights_gt3', provenance: 'sourced' },
-      { id: 'gt3-chassis-lease', name: 'GT3 Customer Car Seasonal Lease (Excl. Purchase)', category: 'car_acquisition_leasing', behavior: 'fixed', accountingClass: 'opex', amountMinor: toMinor(180_000), currency: 'USD', dueDate: '2026-02-15', actualPaidMinor: toMinor(90_000), sourceId: 'src_apexinsights_gt3', provenance: 'sourced' },
+      { id: 'gt3-reg', name: 'Series Full-Season Entry & Homologation Registration', category: 'championship_registration', behavior: 'fixed', accountingClass: 'opex', amountMinor: toMinor(85_000), currency: 'USD', dueDate: '2026-01-30', actualPaidMinor: toMinor(85_000), sourceId: 'src_apexinsights_gt3', provenance: 'illustrative' },
+      { id: 'gt3-chassis-lease', name: 'GT3 Customer Car Seasonal Lease (Excl. Purchase)', category: 'car_acquisition_leasing', behavior: 'fixed', accountingClass: 'opex', amountMinor: toMinor(180_000), currency: 'USD', dueDate: '2026-02-15', actualPaidMinor: toMinor(90_000), sourceId: 'src_apexinsights_gt3', provenance: 'illustrative' },
       { id: 'gt3-tyres', name: 'Pirelli GT3 Slick & Wet Allocation (6 Sets / Event)', category: 'tyres', behavior: 'event_specific', accountingClass: 'opex', amountMinor: toMinor(14_400), currency: 'USD', eventOffsetDays: -7, appliesToEventTypes: ['race_weekend'], sourceId: 'src_apexinsights_gt3', provenance: 'sourced' },
-      { id: 'gt3-crew', name: 'Race Engineers, Data & Mechanic Trackside Crew', category: 'engineering', behavior: 'event_specific', accountingClass: 'opex', amountMinor: toMinor(19_500), currency: 'USD', eventOffsetDays: -2, appliesToEventTypes: ['race_weekend'], sourceId: 'src_motorsportengineer_rates', provenance: 'sourced' },
-      { id: 'gt3-freight', name: '18-Wheeler Transporter, Fuel & Paddock Logistics', category: 'freight', behavior: 'event_specific', accountingClass: 'opex', amountMinor: toMinor(11_000), currency: 'USD', eventOffsetDays: -4, appliesToEventTypes: ['race_weekend'], sourceId: 'src_motorsportengineer_rates', provenance: 'sourced' },
+      { id: 'gt3-crew', name: 'Race Engineers, Data & Mechanic Trackside Crew', category: 'engineering', behavior: 'event_specific', accountingClass: 'opex', amountMinor: toMinor(19_500), currency: 'USD', eventOffsetDays: -2, appliesToEventTypes: ['race_weekend'], sourceId: 'src_motorsportengineer_rates', provenance: 'illustrative' },
+      { id: 'gt3-freight', name: '18-Wheeler Transporter, Fuel & Paddock Logistics', category: 'freight', behavior: 'event_specific', accountingClass: 'opex', amountMinor: toMinor(11_000), currency: 'USD', eventOffsetDays: -4, appliesToEventTypes: ['race_weekend'], sourceId: 'src_motorsportengineer_rates', provenance: 'illustrative' },
       { id: 'gt3-insurance', name: 'Track Accident Excess Policy (Deductible Reserve)', category: 'insurance', behavior: 'fixed', accountingClass: 'opex', amountMinor: toMinor(45_000), currency: 'USD', dueDate: '2026-03-01', isDedicatedContingency: true, sourceId: 'src_apexinsights_gt3', provenance: 'sourced' }
     ],
     fundingSources: [

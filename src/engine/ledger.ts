@@ -16,7 +16,11 @@ import { convertMinorToBase, EXPENSE_CATEGORY_LABELS, scaleMinorByPct } from './
 import { isValidIsoDate, validateSeasonPlan } from './validation';
 
 export function computeFundingSummary(plan: SeasonPlan): FundingSummary {
-  const primarySponsorId = findPrimarySponsorId(plan.fundingSources);
+  const primarySponsorId = findPrimarySponsorId(
+    plan.fundingSources,
+    plan.baseCurrency,
+    plan.fxRatesToBase
+  );
 
   let receivedMinor = 0;
   let contractedCommittedMinor = 0;
@@ -28,8 +32,7 @@ export function computeFundingSummary(plan: SeasonPlan): FundingSummary {
   let largestSponsorName = 'None';
 
   for (const src of plan.fundingSources) {
-    if (src.status === 'defaulted') continue;
-
+    const isSourceDefaulted = src.status === 'defaulted';
     const isPrimarySponsor = src.id === primarySponsorId;
     const survivalPct = isPrimarySponsor
       ? Math.max(0, Math.min(100, plan.assumptions.primarySponsorSurvivalPct))
@@ -38,6 +41,7 @@ export function computeFundingSummary(plan: SeasonPlan): FundingSummary {
 
     let srcReceived = 0;
     let srcContracted = 0;
+    let srcCommittedOutstanding = 0;
     let srcExpected = 0;
     let srcUnadjusted = 0;
     let srcSpeculative = 0;
@@ -46,10 +50,12 @@ export function computeFundingSummary(plan: SeasonPlan): FundingSummary {
       totalAmt: number,
       recAmt: number,
       confPct: number,
-      isCommittedSlice: boolean
+      isCommittedSlice: boolean,
+      isDefaultedSlice: boolean
     ) => {
-      const safeRec = Math.min(Math.max(0, Math.round(recAmt)), Math.max(0, Math.round(totalAmt)));
-      let safeOut = Math.max(0, Math.round(totalAmt) - safeRec);
+      const safeTotal = Math.max(0, Math.round(totalAmt));
+      const safeRec = Math.min(Math.max(0, Math.round(recAmt)), safeTotal);
+      let safeOut = isDefaultedSlice ? 0 : Math.max(0, safeTotal - safeRec);
       safeOut = scaleMinorByPct(safeOut, survivalPct);
       safeOut = scaleMinorByPct(safeOut, prizeMult);
 
@@ -67,14 +73,22 @@ export function computeFundingSummary(plan: SeasonPlan): FundingSummary {
         plan.fxRatesToBase,
         plan.assumptions.fxShockPct
       );
+      const rawFaceBase = convertMinorToBase(
+        isDefaultedSlice ? safeRec : safeTotal,
+        src.currency,
+        plan.baseCurrency,
+        plan.fxRatesToBase,
+        0
+      );
       const weightedOutBase = scaleMinorByPct(outBase, Math.max(0, Math.min(100, confPct)));
 
       srcReceived += recBase;
-      srcUnadjusted += recBase + outBase;
+      srcUnadjusted += rawFaceBase;
       srcExpected += recBase + weightedOutBase;
 
       if (isCommittedSlice) {
         srcContracted += recBase + outBase;
+        srcCommittedOutstanding += outBase;
       } else {
         srcSpeculative += outBase;
       }
@@ -82,17 +96,29 @@ export function computeFundingSummary(plan: SeasonPlan): FundingSummary {
 
     if (src.tranches && src.tranches.length > 0) {
       for (const tr of src.tranches) {
-        if (tr.status === 'defaulted') continue;
         const committedSlice = src.isCommitted && tr.status !== 'pledged_uncontracted';
-        processSlice(tr.amountMinor, tr.receivedMinor, tr.confidencePct, committedSlice);
+        processSlice(
+          tr.amountMinor,
+          tr.receivedMinor,
+          tr.confidencePct,
+          committedSlice,
+          isSourceDefaulted || tr.status === 'defaulted'
+        );
       }
     } else {
       const committedSlice = src.isCommitted && src.status !== 'pledged_uncontracted';
-      processSlice(src.contractedAmountMinor, src.receivedAmountMinor, src.confidencePct, committedSlice);
+      processSlice(
+        src.contractedAmountMinor,
+        src.receivedAmountMinor,
+        src.confidencePct,
+        committedSlice,
+        isSourceDefaulted
+      );
     }
 
     receivedMinor += srcReceived;
     contractedCommittedMinor += srcContracted;
+    outstandingContractedMinor += srcCommittedOutstanding;
     expectedRiskAdjustedMinor += srcExpected;
     totalProjectedUnadjustedMinor += srcUnadjusted;
     speculativeUncontractedMinor += srcSpeculative;
@@ -103,7 +129,6 @@ export function computeFundingSummary(plan: SeasonPlan): FundingSummary {
     }
   }
 
-  outstandingContractedMinor = Math.max(0, contractedCommittedMinor - receivedMinor);
   const largestSponsorSharePct =
     expectedRiskAdjustedMinor > 0
       ? Number(((largestSponsorAmount / expectedRiskAdjustedMinor) * 100).toFixed(1))
@@ -231,7 +256,12 @@ export function evaluateSeasonPlan(plan: SeasonPlan): FinancialEvaluation {
     .filter((c) => c.budgetedMinor > 0 || c.actualPaidMinor > 0)
     .sort((a, b) => b.budgetedMinor - a.budgetedMinor);
 
-  const recognizedOperatingRevenueMinor = totalCashReceiptsMinor;
+  // Exclude emergency working-capital bridge injections from seasonal Operating Profit
+  // so liquidity injections resolve deficits without distorting P&L earnings.
+  const bridgeFinancingMinor = inflows
+    .filter((i) => i.sourceItemId.startsWith('fund-decision-contingency-injection'))
+    .reduce((s, i) => s + i.amountMinor, 0);
+  const recognizedOperatingRevenueMinor = totalCashReceiptsMinor - bridgeFinancingMinor;
   const operatingProfitMinor = recognizedOperatingRevenueMinor - projectedOpexMinor;
 
   const reserveTargetMinor = Math.max(0, Math.round(plan.assumptions.contingencyReserveTargetMinor));

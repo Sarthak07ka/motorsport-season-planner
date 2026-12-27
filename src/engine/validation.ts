@@ -27,7 +27,8 @@ export function validateSeasonPlan(plan: SeasonPlan): ValidationIssue[] {
     });
   }
 
-  for (const [curr, rate] of Object.entries(plan.fxRatesToBase)) {
+  for (const curr of ['INR', 'GBP', 'EUR', 'USD'] as const) {
+    const rate = plan.fxRatesToBase[curr];
     if (!Number.isFinite(rate) || rate <= 0) {
       issues.push({
         id: `val-fx-${curr}`,

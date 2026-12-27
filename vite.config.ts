@@ -13,8 +13,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           vendor: ['react', 'react-dom', 'lucide-react'],
-          charts: ['recharts'],
-          exports: ['exceljs', 'jspdf', 'jspdf-autotable']
+          charts: ['recharts']
         }
       }
     }
