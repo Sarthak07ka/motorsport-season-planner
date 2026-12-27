@@ -1,10 +1,12 @@
 # CV & LinkedIn Project Descriptions
 
+**Live Demo:** https://sarthak07ka.github.io/motorsport-season-planner/ · **Repo:** https://github.com/Sarthak07ka/motorsport-season-planner
+
 ## CV Project Entry (Business, Finance & Motorsport Strategy Focus)
-**Motorsport Season Planner — Financial Modelling, Cash-Flow & Risk Intelligence Platform** *(React, TypeScript, Recharts, Vitest, Playwright, ExcelJS)*
-- Architected a 9-workspace motorsport financial planning workstation featuring an integer minor-unit (`INR`/`GBP`/`EUR`/`USD`) calculation engine that separates **P&L profitability**, **CapEx vs. OpEx**, and **date-aware cash liquidity**.
-- Authored an illustrative Indian National single-seater case study proving mathematically how a **+₹1,31,700 profitable season** suffers a **−₹41,300 mid-season cash deficit** due to sponsorship tranche timing, alongside counterfactual mitigation algorithms.
-- Built a deterministic **Tornado sensitivity analyzer**, **Mulberry32 seeded Monte Carlo simulator** (`P10`/`P50`/`P90`, `CVaR 10%`), 9-rule automated risk detector, and **formula-driven Excel (`.xlsx`) & PDF** report exporters, verified with unit and Playwright E2E tests.
+**Motorsport Season Planner — Quantitative Financial, Liquidity & Robust Optimisation Platform** *(React, TypeScript, Recharts, Vitest, Playwright, ExcelJS)*
+- Engineered an 11-workspace motorsport financial planning workstation backed by a pure integer minor-unit (`INR`/`GBP`/`EUR`/`USD`) ledger that separates **P&L profitability**, **CapEx vs. OpEx**, and **date-aware cash liquidity** (`32` passing Vitest tests + Desktop/Mobile Playwright verification).
+- Authored reproducible multi-currency case studies proving mathematically how profitable seasons (including a **+₹1,31,700 surplus INR National campaign** hitting a **−₹41,300 mid-season cash deficit**, plus **Italian F4 2026** and **GTWC Europe Endurance GT3**) suffer intra-season cash cliffs before sponsor tranche settlement.
+- Implemented **Iman-Conover (1982)** correlated Monte Carlo cash simulation (`CVaR95`, Wilson 95% CI, Spearman sensitivity, and **Gullwing 50% labour-capped insurance** with 35d reimbursement lag), **Bertsimas & Sim (2004)** exact branch-and-bound Robust MILP calendar optimisation (`Γ` uncertainty budget), **Rhoades (1993)** sponsor concentration HHI, and **live-formula Excel (`.xlsx`) & PDF** report exporters grounded in 16 primary regulatory/peer-reviewed sources (`SRC-01`–`SRC-16`).
 
 ---
 
