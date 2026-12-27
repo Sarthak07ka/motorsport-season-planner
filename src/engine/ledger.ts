@@ -15,6 +15,15 @@ import {
 import { convertMinorToBase, EXPENSE_CATEGORY_LABELS, scaleMinorByPct } from './money';
 import { isValidIsoDate, validateSeasonPlan } from './validation';
 
+export function computeHhi(shares: number[]): number {
+  const positive = shares.filter((s) => Number.isFinite(s) && s > 0);
+  const total = positive.reduce((a, b) => a + b, 0);
+  if (total <= 0) return 0;
+  return Number(
+    positive.reduce((acc, s) => acc + Math.pow((s / total) * 100, 2), 0).toFixed(1)
+  );
+}
+
 export function computeFundingSummary(plan: SeasonPlan): FundingSummary {
   const primarySponsorId = findPrimarySponsorId(
     plan.fundingSources,
@@ -30,6 +39,7 @@ export function computeFundingSummary(plan: SeasonPlan): FundingSummary {
   let speculativeUncontractedMinor = 0;
   let largestSponsorAmount = 0;
   let largestSponsorName = 'None';
+  const expectedBySource: number[] = [];
 
   for (const src of plan.fundingSources) {
     const isSourceDefaulted = src.status === 'defaulted';
@@ -122,6 +132,7 @@ export function computeFundingSummary(plan: SeasonPlan): FundingSummary {
     expectedRiskAdjustedMinor += srcExpected;
     totalProjectedUnadjustedMinor += srcUnadjusted;
     speculativeUncontractedMinor += srcSpeculative;
+    if (srcExpected > 0) expectedBySource.push(srcExpected);
 
     if (src.type === 'sponsorship' && srcExpected > largestSponsorAmount) {
       largestSponsorAmount = srcExpected;
@@ -133,6 +144,7 @@ export function computeFundingSummary(plan: SeasonPlan): FundingSummary {
     expectedRiskAdjustedMinor > 0
       ? Number(((largestSponsorAmount / expectedRiskAdjustedMinor) * 100).toFixed(1))
       : 0;
+  const hhiConcentration = computeHhi(expectedBySource);
 
   return {
     receivedMinor,
@@ -142,7 +154,8 @@ export function computeFundingSummary(plan: SeasonPlan): FundingSummary {
     outstandingContractedMinor,
     speculativeUncontractedMinor,
     largestSponsorSharePct,
-    largestSponsorName
+    largestSponsorName,
+    hhiConcentration
   };
 }
 

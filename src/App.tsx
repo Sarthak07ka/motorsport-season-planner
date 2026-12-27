@@ -9,6 +9,8 @@ import {
   ShieldAlert,
   GitCompareArrows,
   FileSpreadsheet,
+  Cpu,
+  BookOpen,
   Menu,
   X,
   Copy,
@@ -43,6 +45,8 @@ import { ScenarioLab } from './workspaces/ScenarioLab';
 import { RiskEngineWorkspace } from './workspaces/RiskEngineWorkspace';
 import { DecisionSimulator } from './workspaces/DecisionSimulator';
 import { ReportsWorkspace } from './workspaces/ReportsWorkspace';
+import { OptimisationWorkspace } from './workspaces/OptimisationWorkspace';
+import { ResearchWorkspace } from './workspaces/ResearchWorkspace';
 
 type WorkspaceTab =
   | 'command'
@@ -53,7 +57,9 @@ type WorkspaceTab =
   | 'scenarios'
   | 'risk'
   | 'decisions'
-  | 'reports';
+  | 'reports'
+  | 'optimiser'
+  | 'research';
 
 const NAV_ITEMS: Array<{
   id: WorkspaceTab;
@@ -69,7 +75,9 @@ const NAV_ITEMS: Array<{
   { id: 'scenarios', label: 'Scenario & Monte Carlo', shortLabel: 'Scenarios', icon: FlaskConical },
   { id: 'risk', label: 'Financial Risk Engine', shortLabel: 'Risk Engine', icon: ShieldAlert },
   { id: 'decisions', label: 'Decision Simulator', shortLabel: 'Decisions', icon: GitCompareArrows },
-  { id: 'reports', label: 'Reports & Exports', shortLabel: 'Reports', icon: FileSpreadsheet }
+  { id: 'reports', label: 'Reports & Exports', shortLabel: 'Reports', icon: FileSpreadsheet },
+  { id: 'optimiser', label: 'Robust MILP Optimiser', shortLabel: 'Optimiser', icon: Cpu },
+  { id: 'research', label: 'Research & Citations', shortLabel: 'Research', icon: BookOpen }
 ];
 
 export default function App() {
@@ -428,6 +436,15 @@ export default function App() {
             onImportPlan={handleImportPlan}
           />
         );
+      case 'optimiser':
+        return (
+          <OptimisationWorkspace
+            plan={activePlan}
+            onApplyPlan={(nextPlan) => updateActivePlan(() => nextPlan)}
+          />
+        );
+      case 'research':
+        return <ResearchWorkspace />;
     }
   };
 

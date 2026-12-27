@@ -69,6 +69,10 @@ export interface CalendarEvent {
   extraOpsCostMinor?: number;
   notes?: string;
   provenance: ProvenanceTag;
+  /** Optional scientific MILP & stochastic risk attributes */
+  isMandatory?: boolean;
+  championshipValue?: number;
+  crashRiskMultiplier?: number;
 }
 
 export interface ExpenseItem {
@@ -228,6 +232,8 @@ export interface FundingSummary {
   speculativeUncontractedMinor: number;
   largestSponsorSharePct: number;
   largestSponsorName: string;
+  /** Rhoades (1993) Herfindahl-Hirschman Index (0..10,000) across funding counterparties */
+  hhiConcentration?: number;
 }
 
 export interface FinancialEvaluation {
@@ -338,6 +344,14 @@ export interface MonteCarloConfig {
   crashCostMaxMinor: number;
   sponsorDelayStdDays: number;
   sponsorDefaultProbabilityPct: number;
+  /** Optional Iman-Conover (1982) rank correlation & Gullwing insurance parameters */
+  enableImanConover?: boolean;
+  enableInsurancePolicy?: boolean;
+  insuranceExcessMinor?: number;
+  insuranceSumInsuredMinor?: number;
+  insurancePartsSharePct?: number;
+  insuranceLabourCapPctOfParts?: number;
+  insuranceClaimLagDays?: number;
 }
 
 export interface MonteCarloSeriesPoint {
@@ -347,6 +361,11 @@ export interface MonteCarloSeriesPoint {
   p50Minor: number;
   p90Minor: number;
   deterministicMinor: number;
+}
+
+export interface SpearmanSensitivityDriver {
+  driver: string;
+  correlation: number;
 }
 
 export interface MonteCarloResult {
@@ -363,6 +382,11 @@ export interface MonteCarloResult {
   p90EndCashMinor: number;
   fanChartSeries: MonteCarloSeriesPoint[];
   limitations: string[];
+  /** Coherent tail risk, Wilson 95% CI, and Spearman sensitivity drivers */
+  var95GapMinor?: number;
+  cvar95GapMinor?: number;
+  probShortfallCi95?: [number, number];
+  spearmanSensitivities?: SpearmanSensitivityDriver[];
 }
 
 export interface OperationalDecisionConfig {
@@ -390,4 +414,57 @@ export interface SourceRegistryEntry {
   currencies: CurrencyCode[];
   keyFigures: string;
   limitations: string;
+  sourceType?: 'Regulatory PDF' | 'Statutory Filing' | 'Policy Document' | 'Peer-Reviewed Paper' | 'Industry Benchmark';
+}
+
+export interface ChampionshipBenchmark {
+  id: string;
+  name: string;
+  organizer: string;
+  category: string;
+  currency: CurrencyCode;
+  seasonBudgetRange: string;
+  entryFeeBenchmark: string;
+  tyreAllocationRule: string;
+  testingRestriction: string;
+  insuranceStandard: string;
+  sourceIds: string[];
+}
+
+export interface RobustOptimizationParams {
+  availableEventBudgetMinor: number;
+  gamma: number;
+  shockBandPct: number;
+  minTestsRequired: number;
+}
+
+export interface RobustEventAllocation {
+  eventId: string;
+  eventName: string;
+  roundNumber: number;
+  eventType: EventType;
+  isMandatory: boolean;
+  selected: boolean;
+  nominalCostMinor: number;
+  worstCaseShockMinor: number;
+  worstCaseCostMinor: number;
+  utilityValue: number;
+}
+
+export interface RobustOptimizationResult {
+  status: 'optimal' | 'infeasible';
+  isGloballyOptimal: boolean;
+  gamma: number;
+  shockBandPct: number;
+  availableBudgetMinor: number;
+  objectiveValue: number;
+  totalNominalCostMinor: number;
+  robustWorstCaseCostMinor: number;
+  robustBudgetBufferMinor: number;
+  selectedCount: number;
+  droppedEventIds: string[];
+  droppedEventNames: string[];
+  allocations: RobustEventAllocation[];
+  solverMethod: string;
+  mathematicalNote: string;
 }

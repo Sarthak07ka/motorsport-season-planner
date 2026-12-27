@@ -109,9 +109,21 @@ export const RevenueIntelligence: React.FC<RevenueIntelligenceProps> = ({
           </div>
         </div>
         <div className="rounded-[2px] border border-line bg-ink-2 p-3">
-          <div className="text-[11px] uppercase text-mist">Top Sponsor Reliance</div>
-          <div className="mt-1 font-mono-num text-lg font-semibold text-signal">
-            {evaluation.funding.largestSponsorSharePct}%
+          <div className="text-[11px] uppercase text-mist">Top Sponsor Reliance &amp; HHI</div>
+          <div className="mt-1 flex items-baseline justify-between gap-2 font-mono-num">
+            <span className="text-lg font-semibold text-signal">
+              {evaluation.funding.largestSponsorSharePct}%
+            </span>
+            <span
+              className={`rounded-[2px] px-1.5 py-0.5 text-[10px] font-medium ${
+                (evaluation.funding.hhiConcentration ?? 0) >= 2500
+                  ? 'border border-amber-500/40 bg-amber-500/10 text-amber-300'
+                  : 'border border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+              }`}
+              title="Rhoades (1993) Herfindahl-Hirschman Index (0–10,000); >= 2,500 signals high funding concentration"
+            >
+              HHI {Math.round(evaluation.funding.hhiConcentration ?? 0).toLocaleString('en-US')}
+            </span>
           </div>
         </div>
       </div>

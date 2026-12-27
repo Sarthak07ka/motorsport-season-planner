@@ -346,7 +346,7 @@ export const ScenarioLab: React.FC<ScenarioLabProps> = ({
               />
             </div>
           }
-          footerNote={`Seed=${mcResult.config.seed} • ${mcResult.config.iterations} runs • Shortfall Probability: ${mcResult.probShortfallPct}% • CVaR (10% Tail Min Cash): ${formatMoney(mcResult.cvar10MinCashMinor, cur)}`}
+          footerNote={`Seed=${mcResult.config.seed} • ${mcResult.config.iterations} runs • Shortfall: ${mcResult.probShortfallPct}% (95% CI: ${mcResult.probShortfallCi95?.[0] ?? mcResult.probShortfallPct}%–${mcResult.probShortfallCi95?.[1] ?? mcResult.probShortfallPct}%) • Gap CVaR95: ${formatMoney(mcResult.cvar95GapMinor ?? 0, cur)}`}
         >
           <ul aria-label="Monte Carlo chart legend" className="mb-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-mist">
             <li><span aria-hidden="true" className="text-paper">■ </span>P10–P90 interval</li>
@@ -386,9 +386,12 @@ export const ScenarioLab: React.FC<ScenarioLabProps> = ({
           <h3 className="font-display text-sm font-semibold text-paper">
             Monte Carlo Distribution Parameters &amp; Tail Metrics
           </h3>
-          <div className="flex flex-wrap gap-3 font-mono-num text-xs">
+          <div className="flex flex-wrap gap-2 font-mono-num text-xs">
             <span className="rounded-[2px] border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-rose-300">
-              P(Cash &lt; 0): {mcResult.probShortfallPct}%
+              P(Cash &lt; 0): {mcResult.probShortfallPct}% [{mcResult.probShortfallCi95?.[0] ?? mcResult.probShortfallPct}%–{mcResult.probShortfallCi95?.[1] ?? mcResult.probShortfallPct}%]
+            </span>
+            <span className="rounded-[2px] border border-signal/40 bg-signal/10 px-2.5 py-1 text-paper">
+              Gap VaR95 / CVaR95: {formatMoney(mcResult.var95GapMinor ?? 0, cur)} / {formatMoney(mcResult.cvar95GapMinor ?? 0, cur)}
             </span>
             <span className="rounded-[2px] border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-amber-300">
               P(Breach Reserve): {mcResult.probReserveBreachPct}%
@@ -400,6 +403,32 @@ export const ScenarioLab: React.FC<ScenarioLabProps> = ({
               P50 Min Cash: {formatMoney(mcResult.p50MinCashMinor, cur)}
             </span>
           </div>
+        </div>
+
+        {/* Iman-Conover & Gullwing Insurance Scientific Toggles */}
+        <div className="flex flex-wrap items-center gap-3 rounded-[2px] border border-line bg-ink p-2.5 text-xs">
+          <label className="flex cursor-pointer items-center gap-2 text-slate-200">
+            <input
+              type="checkbox"
+              checked={mcConfig.enableImanConover !== false}
+              onChange={(e) =>
+                setMcConfig((c) => ({ ...c, enableImanConover: e.target.checked }))
+              }
+              className="accent-signal"
+            />
+            <span>Iman-Conover (1982) Correlated Risk Factors</span>
+          </label>
+          <label className="flex cursor-pointer items-center gap-2 text-slate-200">
+            <input
+              type="checkbox"
+              checked={mcConfig.enableInsurancePolicy === true}
+              onChange={(e) =>
+                setMcConfig((c) => ({ ...c, enableInsurancePolicy: e.target.checked }))
+              }
+              className="accent-signal"
+            />
+            <span>Gullwing Track Insurance (50% Labour Cap + 35d Claim Lag)</span>
+          </label>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -453,6 +482,59 @@ export const ScenarioLab: React.FC<ScenarioLabProps> = ({
             onChange={(v) => setMcConfig((c) => ({ ...c, sponsorDefaultProbabilityPct: v }))}
           />
         </div>
+
+        {mcResult.spearmanSensitivities && mcResult.spearmanSensitivities.length > 0 && (
+          <ChartCard
+            title="Spearman Rank Correlation Sensitivity Drivers"
+            questionAnswered="Which random risk variable has the strongest monotonic rank impact on peak liquidity stress (-MinCash)?"
+            footerNote="Values near +1.0 indicate variables strongly driving downside liquidity crises across correlated LHS draws."
+          >
+            <div className="h-56 w-full">
+              <ResponsiveContainer width="100%" height={224}>
+                <BarChart
+                  data={mcResult.spearmanSensitivities.map((s) => ({
+                    driver: s.driver,
+                    rho: Number(s.correlation.toFixed(3))
+                  }))}
+                  layout="vertical"
+                  margin={{ top: 6, right: 24, left: 16, bottom: 4 }}
+                >
+                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                  <XAxis
+                    type="number"
+                    domain={[-0.2, 1]}
+                    tick={{ fill: '#94a3b8', fontSize: 10 }}
+                    stroke="#334155"
+                  />
+                  <YAxis
+                    type="category"
+                    dataKey="driver"
+                    width={175}
+                    tick={{ fill: '#cbd5e1', fontSize: 11 }}
+                    stroke="#334155"
+                  />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: '#111114',
+                      borderColor: 'rgba(243, 242, 238, 0.2)',
+                      borderRadius: '2px',
+                      fontSize: '12px'
+                    }}
+                    formatter={(v: number) => [`ρ = ${v.toFixed(3)}`, 'Spearman Rank Corr']}
+                  />
+                  <ReferenceLine x={0} stroke="#475569" />
+                  <Bar
+                    dataKey="rho"
+                    name="Spearman ρ"
+                    fill="#ff3d1f"
+                    radius={[0, 3, 3, 0]}
+                    isAnimationActive={false}
+                  />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </ChartCard>
+        )}
 
         <div className="rounded-[2px] border border-line bg-ink p-3">
           <div className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-amber-300">

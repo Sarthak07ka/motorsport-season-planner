@@ -904,10 +904,246 @@ export function createGt3UsdEnduranceTemplate(): SeasonPlan {
   };
 }
 
+export function createItalianF4CrisisTemplate(): SeasonPlan {
+  return {
+    id: 'template-italian-f4-2026',
+    name: 'Italian F4 2026 — Driver-Funded Campaign (Midseason Shortfall Study)',
+    description:
+      'Calibrated to FIA 2nd Gen F4 Homologation v1.1 (SRC-05: €60k chassis cap, €14k PU / €6k rebuild) and ACI Sport €24k + 22% VAT entry. Demonstrates a net-profitable single-seater season suffering an acute Q2 liquidity squeeze before Title Sponsor Tranche 2 lands.',
+    championshipName: 'Italian F4 Championship (2026 Calendar)',
+    categoryTier: 'FIA Formula 4 (Tatuus F4-T421)',
+    seasonYear: 2026,
+    baseCurrency: 'EUR',
+    fxRatesToBase: buildFxRatesForBase('EUR'),
+    fxLastUpdated: '2026-12-28',
+    isIllustrativeCaseStudy: true,
+    templateBadge: 'SOURCED BENCHMARK TEMPLATE',
+    customCategories: [],
+    updatedAt: '2026-12-28T00:00:00.000Z',
+    assumptions: {
+      openingCashMinor: toMinor(35_000),
+      asOfDate: '2026-01-10',
+      contingencyReserveTargetMinor: toMinor(25_000),
+      tyreCostMultiplierPct: 100,
+      travelFreightMultiplierPct: 100,
+      fuelSparesMultiplierPct: 100,
+      crewRateMultiplierPct: 100,
+      sponsorDelayDays: 0,
+      primarySponsorSurvivalPct: 100,
+      prizeMoneyMultiplierPct: 100,
+      fxShockPct: 0,
+      extraTestDays: 0,
+      extraTestDayCostMinor: toMinor(2_800),
+      accidentDamageReserveMinor: 0,
+      unexpectedMaintenanceMinor: 0,
+      cashRecognitionMode: 'risk_adjusted'
+    },
+    events: [
+      { id: 'itf4-t1', roundNumber: 0, name: 'Official Collective Test — Misano', circuit: 'Misano World Circuit', country: 'Italy', eventType: 'official_test', startDate: '2026-03-16', endDate: '2026-03-17', included: true, cancelled: false, travelTier: 'continental', distanceKm: 350, crewCount: 5, nights: 2, isMandatory: false, championshipValue: 8, crashRiskMultiplier: 0.7, provenance: 'sourced' },
+      { id: 'itf4-t2', roundNumber: 0, name: 'Official Collective Test — Imola', circuit: 'Autodromo Enzo e Dino Ferrari', country: 'Italy', eventType: 'official_test', startDate: '2026-04-06', endDate: '2026-04-07', included: true, cancelled: false, travelTier: 'continental', distanceKm: 280, crewCount: 5, nights: 2, isMandatory: false, championshipValue: 8, crashRiskMultiplier: 0.8, provenance: 'sourced' },
+      { id: 'itf4-r1', roundNumber: 1, name: 'Round 1 — Misano', circuit: 'Misano World Circuit', country: 'Italy', eventType: 'race_weekend', startDate: '2026-05-02', endDate: '2026-05-03', included: true, cancelled: false, travelTier: 'continental', distanceKm: 350, crewCount: 6, nights: 4, isMandatory: true, championshipValue: 24, crashRiskMultiplier: 1.0, provenance: 'sourced' },
+      { id: 'itf4-r2', roundNumber: 2, name: 'Round 2 — Imola', circuit: 'Autodromo Enzo e Dino Ferrari', country: 'Italy', eventType: 'race_weekend', startDate: '2026-05-30', endDate: '2026-05-31', included: true, cancelled: false, travelTier: 'continental', distanceKm: 280, crewCount: 6, nights: 4, isMandatory: true, championshipValue: 24, crashRiskMultiplier: 1.15, provenance: 'sourced' },
+      { id: 'itf4-r3', roundNumber: 3, name: 'Round 3 — Vallelunga', circuit: 'Autodromo Vallelunga', country: 'Italy', eventType: 'race_weekend', startDate: '2026-06-20', endDate: '2026-06-21', included: true, cancelled: false, travelTier: 'continental', distanceKm: 520, crewCount: 6, nights: 4, isMandatory: true, championshipValue: 22, crashRiskMultiplier: 1.0, provenance: 'sourced' },
+      { id: 'itf4-r4', roundNumber: 4, name: 'Round 4 — Mugello', circuit: 'Mugello Circuit', country: 'Italy', eventType: 'race_weekend', startDate: '2026-07-11', endDate: '2026-07-12', included: true, cancelled: false, travelTier: 'continental', distanceKm: 310, crewCount: 6, nights: 4, isMandatory: true, championshipValue: 24, crashRiskMultiplier: 1.05, provenance: 'sourced' },
+      { id: 'itf4-r5', roundNumber: 5, name: 'Round 5 — Paul Ricard', circuit: 'Circuit Paul Ricard', country: 'France', eventType: 'race_weekend', startDate: '2026-08-01', endDate: '2026-08-02', included: true, cancelled: false, travelTier: 'continental', distanceKm: 720, crewCount: 6, nights: 4, isMandatory: false, championshipValue: 23, crashRiskMultiplier: 0.85, provenance: 'sourced' },
+      { id: 'itf4-t3', roundNumber: 0, name: 'Mid-Season Private Test — Monza', circuit: 'Autodromo Nazionale Monza', country: 'Italy', eventType: 'private_test', startDate: '2026-08-27', endDate: '2026-08-28', included: true, cancelled: false, travelTier: 'continental', distanceKm: 180, crewCount: 5, nights: 2, isMandatory: false, championshipValue: 7, crashRiskMultiplier: 0.75, provenance: 'illustrative' },
+      { id: 'itf4-r6', roundNumber: 6, name: 'Round 6 — Barcelona', circuit: 'Circuit de Barcelona-Catalunya', country: 'Spain', eventType: 'race_weekend', startDate: '2026-09-19', endDate: '2026-09-20', included: true, cancelled: false, travelTier: 'continental', distanceKm: 980, crewCount: 6, nights: 5, isMandatory: false, championshipValue: 25, crashRiskMultiplier: 0.95, provenance: 'sourced' },
+      { id: 'itf4-r7', roundNumber: 7, name: 'Round 7 — Monza Finale', circuit: 'Autodromo Nazionale Monza', country: 'Italy', eventType: 'race_weekend', startDate: '2026-10-17', endDate: '2026-10-18', included: true, cancelled: false, travelTier: 'continental', distanceKm: 180, crewCount: 6, nights: 4, isMandatory: true, championshipValue: 27, crashRiskMultiplier: 1.3, provenance: 'sourced' }
+    ],
+    expenses: [
+      { id: 'itf4-reg-1', name: 'ACI Sport Full-Season Entry Instalment 1 (incl. 22% VAT)', category: 'championship_registration', behavior: 'fixed', accountingClass: 'opex', amountMinor: toMinor(14_640), currency: 'EUR', dueDate: '2026-02-04', actualPaidMinor: toMinor(14_640), sourceId: 'SRC-05', provenance: 'sourced' },
+      { id: 'itf4-reg-2', name: 'ACI Sport Full-Season Entry Instalment 2 (incl. 22% VAT)', category: 'championship_registration', behavior: 'fixed', accountingClass: 'opex', amountMinor: toMinor(14_640), currency: 'EUR', dueDate: '2026-03-06', actualPaidMinor: toMinor(14_640), sourceId: 'SRC-05', provenance: 'sourced' },
+      { id: 'itf4-chassis-1', name: 'Tatuus F4-T421 Seat Lease Mobilisation (40% of €95k)', category: 'car_acquisition_leasing', behavior: 'fixed', accountingClass: 'opex', amountMinor: toMinor(38_000), currency: 'EUR', dueDate: '2026-01-25', sourceId: 'SRC-05', provenance: 'sourced' },
+      { id: 'itf4-chassis-2', name: 'Tatuus F4-T421 Mid-Season Lease Instalment (35%)', category: 'car_acquisition_leasing', behavior: 'fixed', accountingClass: 'opex', amountMinor: toMinor(33_250), currency: 'EUR', dueDate: '2026-04-05', sourceId: 'SRC-05', provenance: 'sourced' },
+      { id: 'itf4-chassis-3', name: 'Tatuus F4-T421 Final Lease Instalment (25%)', category: 'car_acquisition_leasing', behavior: 'fixed', accountingClass: 'opex', amountMinor: toMinor(23_750), currency: 'EUR', dueDate: '2026-06-15', sourceId: 'SRC-05', provenance: 'sourced' },
+      { id: 'itf4-pu-1', name: 'Abarth 1.4T Engine Lease & 10,000km Rebuild Reserve (€14k+€6k ref)', category: 'maintenance', behavior: 'fixed', accountingClass: 'opex', amountMinor: toMinor(24_000), currency: 'EUR', dueDate: '2026-02-20', sourceId: 'SRC-05', provenance: 'sourced' },
+      { id: 'itf4-crew', name: 'Race Engineer, Data & Mechanics Retainer (Feb–Oct)', category: 'engineering', behavior: 'recurring', accountingClass: 'opex', amountMinor: toMinor(9_500), currency: 'EUR', recurringStartMonth: '2026-02', recurringEndMonth: '2026-10', recurringDayOfMonth: 28, sourceId: 'src_motorsportengineer_rates', provenance: 'illustrative' },
+      { id: 'itf4-tyres', name: 'Pirelli Control Tyres (10-Day Mandatory Pre-Order Rule)', category: 'tyres', behavior: 'event_specific', accountingClass: 'opex', amountMinor: toMinor(4_600), currency: 'EUR', eventOffsetDays: -10, appliesToEventTypes: ['race_weekend', 'official_test', 'private_test'], sourceId: 'src_f4germany_planner', provenance: 'sourced' },
+      { id: 'itf4-travel', name: 'European Paddock Truck Freight, Flights & Crew Hotels', category: 'travel', behavior: 'event_specific', accountingClass: 'opex', amountMinor: toMinor(6_800), currency: 'EUR', eventOffsetDays: -3, appliesToEventTypes: ['race_weekend', 'official_test', 'private_test'], sourceId: 'src_evansgp_f4', provenance: 'illustrative' },
+      { id: 'itf4-ins', name: 'Gullwing Annual On-Track Hull Insurance Premium', category: 'insurance', behavior: 'fixed', accountingClass: 'opex', amountMinor: toMinor(18_500), currency: 'EUR', dueDate: '2026-02-15', isDedicatedContingency: true, sourceId: 'SRC-09', provenance: 'sourced' }
+    ],
+    fundingSources: [
+      {
+        id: 'itf4-driver',
+        name: 'Driver Personal & Academy Capital',
+        counterparty: 'Driver Syndicate',
+        type: 'driver_contribution',
+        currency: 'EUR',
+        contractedAmountMinor: toMinor(150_000),
+        receivedAmountMinor: toMinor(65_000),
+        expectedDate: '2026-01-10',
+        status: 'contracted_pending',
+        confidencePct: 100,
+        isCommitted: true,
+        tranches: [
+          { id: 'itf4-d1', label: 'Pre-Season Received Deposit', dueDate: '2026-01-10', amountMinor: toMinor(65_000), receivedMinor: toMinor(65_000), status: 'received', confidencePct: 100 },
+          { id: 'itf4-d2', label: 'Spring Capital Drawdown', dueDate: '2026-04-20', amountMinor: toMinor(45_000), receivedMinor: 0, status: 'contracted_pending', confidencePct: 100 },
+          { id: 'itf4-d3', label: 'Summer Capital Drawdown', dueDate: '2026-07-29', amountMinor: toMinor(40_000), receivedMinor: 0, status: 'contracted_pending', confidencePct: 100 }
+        ],
+        provenance: 'illustrative'
+      },
+      {
+        id: 'itf4-sponsor-main',
+        name: 'Apex Industrial Mobility Title Sponsorship',
+        counterparty: 'Apex Industrial GmbH',
+        type: 'sponsorship',
+        currency: 'EUR',
+        contractedAmountMinor: toMinor(200_000),
+        receivedAmountMinor: 0,
+        expectedDate: '2026-08-05',
+        status: 'contracted_pending',
+        confidencePct: 95,
+        isCommitted: true,
+        tranches: [
+          { id: 'itf4-s1', label: 'Q2 Kickoff Tranche', dueDate: '2026-04-22', amountMinor: toMinor(65_000), receivedMinor: 0, status: 'contracted_pending', confidencePct: 100 },
+          { id: 'itf4-s2', label: 'Mid-Summer Corporate Tranche', dueDate: '2026-08-05', amountMinor: toMinor(85_000), receivedMinor: 0, status: 'contracted_pending', confidencePct: 95 },
+          { id: 'itf4-s3', label: 'Autumn Wrap Tranche', dueDate: '2026-10-15', amountMinor: toMinor(50_000), receivedMinor: 0, status: 'invoiced', confidencePct: 95 }
+        ],
+        provenance: 'illustrative'
+      },
+      {
+        id: 'itf4-commercial',
+        name: 'Regional Automotive Technical Partner',
+        counterparty: 'Emilia Motorsport SpA',
+        type: 'sponsorship',
+        currency: 'EUR',
+        contractedAmountMinor: toMinor(45_000),
+        receivedAmountMinor: 0,
+        expectedDate: '2026-08-20',
+        status: 'contracted_pending',
+        confidencePct: 95,
+        isCommitted: true,
+        tranches: [
+          { id: 'itf4-c1', label: 'Spring Activation Tranche', dueDate: '2026-05-20', amountMinor: toMinor(20_000), receivedMinor: 0, status: 'contracted_pending', confidencePct: 100 },
+          { id: 'itf4-c2', label: 'Monza Finale Tranche', dueDate: '2026-09-25', amountMinor: toMinor(25_000), receivedMinor: 0, status: 'contracted_pending', confidencePct: 95 }
+        ],
+        provenance: 'illustrative'
+      }
+    ]
+  };
+}
+
+export function createGtwcEnduranceGt3CrisisTemplate(): SeasonPlan {
+  return {
+    id: 'template-gtwc-endurance-2026',
+    name: 'GTWC Europe Endurance GT3 2026 — Multi-Currency Campaign',
+    description:
+      'Calibrated to SRO Art. 123.1 GT3 Endurance tyre rules, CrowdStrike Spa 24H operational spike, UK GBP engineering payroll, USD corporate sponsor exposure, and Gullwing track insurance conditions (SRC-09).',
+    championshipName: 'GT World Challenge Europe Endurance Cup',
+    categoryTier: 'GT3 Pro-Am Endurance (Multi-Currency EUR / GBP / USD)',
+    seasonYear: 2026,
+    baseCurrency: 'EUR',
+    fxRatesToBase: buildFxRatesForBase('EUR'),
+    fxLastUpdated: '2026-12-28',
+    isIllustrativeCaseStudy: true,
+    templateBadge: 'SOURCED BENCHMARK TEMPLATE',
+    customCategories: [],
+    updatedAt: '2026-12-28T00:00:00.000Z',
+    assumptions: {
+      openingCashMinor: toMinor(180_000),
+      asOfDate: '2026-01-10',
+      contingencyReserveTargetMinor: toMinor(120_000),
+      tyreCostMultiplierPct: 100,
+      travelFreightMultiplierPct: 100,
+      fuelSparesMultiplierPct: 100,
+      crewRateMultiplierPct: 100,
+      sponsorDelayDays: 0,
+      primarySponsorSurvivalPct: 100,
+      prizeMoneyMultiplierPct: 100,
+      fxShockPct: 0,
+      extraTestDays: 0,
+      extraTestDayCostMinor: toMinor(14_000),
+      accidentDamageReserveMinor: 0,
+      unexpectedMaintenanceMinor: 0,
+      cashRecognitionMode: 'risk_adjusted'
+    },
+    events: [
+      { id: 'gtwc-t1', roundNumber: 0, name: 'Official Prologue — Paul Ricard', circuit: 'Circuit Paul Ricard', country: 'France', eventType: 'official_test', startDate: '2026-03-09', endDate: '2026-03-10', included: true, cancelled: false, travelTier: 'continental', distanceKm: 880, crewCount: 10, nights: 3, isMandatory: false, championshipValue: 10, crashRiskMultiplier: 0.75, provenance: 'sourced' },
+      { id: 'gtwc-r1', roundNumber: 1, name: 'R1 — Paul Ricard 6 Hours', circuit: 'Circuit Paul Ricard', country: 'France', eventType: 'race_weekend', startDate: '2026-04-12', endDate: '2026-04-13', included: true, cancelled: false, travelTier: 'continental', distanceKm: 880, crewCount: 12, nights: 5, isMandatory: true, championshipValue: 26, crashRiskMultiplier: 0.95, provenance: 'sourced' },
+      { id: 'gtwc-r2', roundNumber: 2, name: 'R2 — Monza 3 Hours', circuit: 'Autodromo Nazionale Monza', country: 'Italy', eventType: 'race_weekend', startDate: '2026-05-25', endDate: '2026-05-26', included: true, cancelled: false, travelTier: 'continental', distanceKm: 920, crewCount: 12, nights: 4, isMandatory: true, championshipValue: 25, crashRiskMultiplier: 1.15, provenance: 'sourced' },
+      { id: 'gtwc-t2', roundNumber: 0, name: 'Spa 24H Official Test Days', circuit: 'Circuit de Spa-Francorchamps', country: 'Belgium', eventType: 'official_test', startDate: '2026-06-07', endDate: '2026-06-08', included: true, cancelled: false, travelTier: 'continental', distanceKm: 420, crewCount: 10, nights: 3, isMandatory: false, championshipValue: 11, crashRiskMultiplier: 1.1, provenance: 'sourced' },
+      { id: 'gtwc-r3', roundNumber: 3, name: 'R3 — CrowdStrike 24 Hours of Spa', circuit: 'Circuit de Spa-Francorchamps', country: 'Belgium', eventType: 'race_weekend', startDate: '2026-06-29', endDate: '2026-06-30', included: true, cancelled: false, travelTier: 'continental', distanceKm: 420, crewCount: 16, nights: 7, extraOpsCostMinor: toMinor(115_000), isMandatory: true, championshipValue: 40, crashRiskMultiplier: 1.65, provenance: 'sourced' },
+      { id: 'gtwc-r4', roundNumber: 4, name: 'R4 — Nurburgring 3 Hours', circuit: 'Nurburgring', country: 'Germany', eventType: 'race_weekend', startDate: '2026-08-26', endDate: '2026-08-27', included: true, cancelled: false, travelTier: 'continental', distanceKm: 490, crewCount: 12, nights: 4, isMandatory: false, championshipValue: 25, crashRiskMultiplier: 1.1, provenance: 'sourced' },
+      { id: 'gtwc-r5', roundNumber: 5, name: 'R5 — Barcelona 3 Hours Finale', circuit: 'Circuit de Barcelona-Catalunya', country: 'Spain', eventType: 'race_weekend', startDate: '2026-10-09', endDate: '2026-10-10', included: true, cancelled: false, travelTier: 'continental', distanceKm: 1150, crewCount: 12, nights: 5, isMandatory: true, championshipValue: 27, crashRiskMultiplier: 1.0, provenance: 'sourced' }
+    ],
+    expenses: [
+      { id: 'gtwc-capex-1', name: 'GT3 Chassis Finance Instalment 1 (55% of €220k)', category: 'car_acquisition_leasing', behavior: 'fixed', accountingClass: 'capex', amountMinor: toMinor(121_000), currency: 'EUR', dueDate: '2026-01-18', actualPaidMinor: toMinor(121_000), sourceId: 'src_apexinsights_gt3', provenance: 'illustrative' },
+      { id: 'gtwc-capex-2', name: 'GT3 Chassis Finance Instalment 2 (45% of €220k)', category: 'car_acquisition_leasing', behavior: 'fixed', accountingClass: 'capex', amountMinor: toMinor(99_000), currency: 'EUR', dueDate: '2026-05-01', sourceId: 'src_apexinsights_gt3', provenance: 'illustrative' },
+      { id: 'gtwc-spares', name: 'Carbon Aero, Suspension & Rim Spares Package', category: 'spare_parts', behavior: 'fixed', accountingClass: 'capex', amountMinor: toMinor(125_000), currency: 'EUR', dueDate: '2026-02-08', sourceId: 'src_apexinsights_gt3', provenance: 'illustrative' },
+      { id: 'gtwc-eng-rebuild', name: 'Scheduled 25h Engine & Gearbox Rebuild Pair', category: 'maintenance', behavior: 'fixed', accountingClass: 'opex', amountMinor: toMinor(115_000), currency: 'EUR', dueDate: '2026-05-15', sourceId: 'src_apexinsights_gt3', provenance: 'illustrative' },
+      { id: 'gtwc-payroll-gbp', name: 'UK Operations Payroll (Engineers & 4 Mechanics in GBP)', category: 'engineering', behavior: 'recurring', accountingClass: 'opex', amountMinor: toMinor(42_000), currency: 'GBP', recurringStartMonth: '2026-01', recurringEndMonth: '2026-10', recurringDayOfMonth: 28, sourceId: 'src_motorsportengineer_rates', provenance: 'illustrative' },
+      { id: 'gtwc-tyres', name: 'Pirelli GT3 Control Tyres, Carbon Brakes & Race Fuel', category: 'tyres', behavior: 'event_specific', accountingClass: 'opex', amountMinor: toMinor(24_000), currency: 'EUR', eventOffsetDays: -14, appliesToEventTypes: ['race_weekend', 'official_test'], sourceId: 'src_apexinsights_gt3', provenance: 'sourced' },
+      { id: 'gtwc-logistics', name: 'GT3 Transporter Freight, Paddock Setup & Hotels', category: 'freight', behavior: 'event_specific', accountingClass: 'opex', amountMinor: toMinor(38_000), currency: 'EUR', eventOffsetDays: -4, appliesToEventTypes: ['race_weekend', 'official_test'], sourceId: 'src_motorsportengineer_rates', provenance: 'illustrative' },
+      { id: 'gtwc-ins', name: 'Gullwing GT3 Annual Track Policy (€25k Excess / 50% Labour Cap)', category: 'insurance', behavior: 'fixed', accountingClass: 'opex', amountMinor: toMinor(72_000), currency: 'EUR', dueDate: '2026-02-22', isDedicatedContingency: true, sourceId: 'SRC-09', provenance: 'sourced' }
+    ],
+    fundingSources: [
+      {
+        id: 'gtwc-bronze',
+        name: 'Bronze Driver Co-Share Seat Capital',
+        counterparty: 'Bronze Am Partner',
+        type: 'driver_contribution',
+        currency: 'EUR',
+        contractedAmountMinor: toMinor(710_000),
+        receivedAmountMinor: toMinor(260_000),
+        expectedDate: '2026-01-10',
+        status: 'contracted_pending',
+        confidencePct: 100,
+        isCommitted: true,
+        tranches: [
+          { id: 'gtwc-b1', label: 'Pre-Season Seat Mobilisation', dueDate: '2026-01-10', amountMinor: toMinor(260_000), receivedMinor: toMinor(260_000), status: 'received', confidencePct: 100 },
+          { id: 'gtwc-b2', label: 'Pre-Paul Ricard Tranche', dueDate: '2026-04-06', amountMinor: toMinor(230_000), receivedMinor: 0, status: 'contracted_pending', confidencePct: 100 },
+          { id: 'gtwc-b3', label: 'Pre-Spa 24H Tranche', dueDate: '2026-06-22', amountMinor: toMinor(220_000), receivedMinor: 0, status: 'contracted_pending', confidencePct: 100 }
+        ],
+        provenance: 'illustrative'
+      },
+      {
+        id: 'gtwc-silver-gbp',
+        name: 'Silver Driver UK Partnership (GBP)',
+        counterparty: 'Silver Partner UK',
+        type: 'driver_contribution',
+        currency: 'GBP',
+        contractedAmountMinor: toMinor(380_000),
+        receivedAmountMinor: toMinor(140_000),
+        expectedDate: '2026-01-25',
+        status: 'contracted_pending',
+        confidencePct: 95,
+        isCommitted: true,
+        tranches: [
+          { id: 'gtwc-sg1', label: 'January UK Retainer', dueDate: '2026-01-25', amountMinor: toMinor(140_000), receivedMinor: toMinor(140_000), status: 'received', confidencePct: 100 },
+          { id: 'gtwc-sg2', label: 'May Silver Call', dueDate: '2026-05-15', amountMinor: toMinor(130_000), receivedMinor: 0, status: 'contracted_pending', confidencePct: 95 },
+          { id: 'gtwc-sg3', label: 'August Closing Call', dueDate: '2026-08-08', amountMinor: toMinor(110_000), receivedMinor: 0, status: 'contracted_pending', confidencePct: 95 }
+        ],
+        provenance: 'illustrative'
+      },
+      {
+        id: 'gtwc-title-usd',
+        name: 'Meridien Tech Corporate Title Partner (USD)',
+        counterparty: 'Meridien Tech Inc.',
+        type: 'sponsorship',
+        currency: 'USD',
+        contractedAmountMinor: toMinor(560_000),
+        receivedAmountMinor: 0,
+        expectedDate: '2026-07-05',
+        status: 'contracted_pending',
+        confidencePct: 90,
+        isCommitted: true,
+        tranches: [
+          { id: 'gtwc-u1', label: 'Q2 Corporate Invoice', dueDate: '2026-03-30', amountMinor: toMinor(190_000), receivedMinor: 0, status: 'contracted_pending', confidencePct: 95 },
+          { id: 'gtwc-u2', label: 'Post-Spa 24H Activation', dueDate: '2026-07-12', amountMinor: toMinor(210_000), receivedMinor: 0, status: 'contracted_pending', confidencePct: 90 },
+          { id: 'gtwc-u3', label: 'Barcelona Finale Settlement', dueDate: '2026-10-12', amountMinor: toMinor(160_000), receivedMinor: 0, status: 'invoiced', confidencePct: 85 }
+        ],
+        provenance: 'illustrative'
+      }
+    ]
+  };
+}
+
 export const ALL_SAMPLE_TEMPLATES: SeasonPlan[] = [
   createPrimaryCaseStudyPlan(),
   createFormula4EuropeTemplate(),
   createUkClubMx5Template(),
   createGt4CustomerTemplate(),
-  createGt3UsdEnduranceTemplate()
+  createGt3UsdEnduranceTemplate(),
+  createItalianF4CrisisTemplate(),
+  createGtwcEnduranceGt3CrisisTemplate()
 ];

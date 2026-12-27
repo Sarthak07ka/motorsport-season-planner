@@ -9,7 +9,7 @@ test.describe('Motorsport Season Planner — Full E2E & Visual Verification', ()
     fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
   });
 
-  test('navigates all 9 workspaces, verifies ₹41,300 case study, sliders, persistence & exports', async ({
+  test('navigates all 11 workspaces, verifies ₹41,300 case study, MILP optimiser, citations, sliders, persistence & exports', async ({
     page,
     browserName
   }, testInfo) => {
@@ -175,6 +175,29 @@ test.describe('Motorsport Season Planner — Full E2E & Visual Verification', ()
       page.getByTestId('export-csv-btn').click()
     ]);
     expect(csvDownload.suggestedFilename()).toMatch(/\.csv$/);
+
+    // 11. Robust MILP Optimiser workspace
+    await page.getByTestId('nav-optimiser').click();
+    await expect(page.getByText('Bertsimas & Sim (2004) MILP')).toBeVisible();
+    await expect(page.getByText('GLOBAL OPTIMUM')).toBeVisible();
+    await page.waitForSelector('.recharts-surface');
+    await page.waitForTimeout(150);
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, '09-robust-milp-optimiser.png'),
+      fullPage: false
+    });
+
+    // 12. Research & Citations workspace (10 Championships + 30 Sources)
+    await page.getByTestId('nav-research').click();
+    await expect(page.getByText('10-Series Verified 2026 Motorsport Economic & Regulatory Benchmark Matrix')).toBeVisible();
+    await expect(page.getByText('SRC-01', { exact: true })).toBeVisible();
+    await page.getByPlaceholder('Search SRC-01, FIA, CVaR...').fill('Bertsimas');
+    await expect(page.getByText('SRC-11', { exact: true })).toBeVisible();
+    await page.getByPlaceholder('Search SRC-01, FIA, CVaR...').fill('');
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, '10-research-citations.png'),
+      fullPage: false
+    });
 
     // Check zero horizontal overflow on desktop
     const desktopOverflow = await page.evaluate(

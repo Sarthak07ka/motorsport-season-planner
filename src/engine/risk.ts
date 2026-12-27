@@ -140,18 +140,20 @@ export function analyzeFinancialRisks(
     });
   }
 
-  // 2. SPONSOR_CONCENTRATION
-  if (evaluation.funding.largestSponsorSharePct > 35) {
+  // 2. SPONSOR_CONCENTRATION (Largest share + Rhoades 1993 HHI Index)
+  const hhi = evaluation.funding.hhiConcentration ?? 0;
+  if (evaluation.funding.largestSponsorSharePct > 35 || hhi >= 2500) {
     const share = evaluation.funding.largestSponsorSharePct;
-    const severity: RiskSeverity = share > 50 ? (share >= 65 ? 'critical' : 'high') : 'medium';
+    const severity: RiskSeverity =
+      share >= 65 || hhi >= 5000 ? 'critical' : share > 50 || hhi >= 3500 ? 'high' : 'medium';
     risks.push({
       id: 'risk-sponsor-concentration',
       code: 'SPONSOR_CONCENTRATION',
-      title: 'Single-Sponsor Concentration',
+      title: 'Single-Sponsor & Counterparty Concentration (HHI)',
       severity,
-      metricValue: `${share.toFixed(1)}% (${evaluation.funding.largestSponsorName})`,
-      thresholdValue: '<= 35.0%',
-      description: `${evaluation.funding.largestSponsorName} accounts for ${share.toFixed(1)}% of expected risk-adjusted season funding. A delay or withdrawal would materially impair liquidity.`
+      metricValue: `${share.toFixed(1)}% (${evaluation.funding.largestSponsorName}) · HHI ${Math.round(hhi).toLocaleString('en-US')}`,
+      thresholdValue: '<= 35.0% share · HHI < 2,500',
+      description: `${evaluation.funding.largestSponsorName} accounts for ${share.toFixed(1)}% of expected funding (portfolio Herfindahl-Hirschman Index = ${hhi.toFixed(0)} / 10,000; Rhoades 1993 threshold >= 2,500 indicates high concentration). A delay or withdrawal would materially impair liquidity.`
     });
   }
 
